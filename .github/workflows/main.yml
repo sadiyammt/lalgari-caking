@@ -1,0 +1,51 @@
+name: Build APK
+
+# main ব্রাঞ্চে কোড পুশ হলে, অথবা GitHub-এর Actions ট্যাব থেকে ম্যানুয়ালি রান করলে বিল্ড হবে
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: কোড চেকআউট
+        uses: actions/checkout@v4
+
+      - name: Java সেটআপ
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Android SDK সেটআপ
+        uses: android-actions/setup-android@v3
+        with:
+          # নতুন GitHub রানার ইমেজে পুরনো 'tools' প্যাকেজ আর পাওয়া যায় না, তাই
+          # সেটা বাদ দেওয়া হলো। কিন্তু compileSdk 34-এর জন্য platforms;android-34
+          # ও build-tools এখানেই স্পষ্টভাবে বসানো হলো, যাতে এই স্টেপেই তাদের
+          # লাইসেন্স গ্রহণ হয়ে যায় — নাহলে পরে Gradle এগুলো নিজে থেকে ডাউনলোড
+          # করতে গিয়ে "license not accepted" এরর দেয়
+          packages: 'platform-tools platforms;android-34 build-tools;34.0.0'
+          accept-android-sdk-licenses: true
+
+      - name: Debug keystore ক্যাশ করা (প্রতি বিল্ডে একই সাইনিং সার্টিফিকেট রাখতে)
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: debug-keystore-v1
+
+      - name: Gradle সেটআপ
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.5'
+
+      - name: Debug APK বিল্ড করা
+        run: gradle assembleDebug
+
+      - name: APK আপলোড (রেজাল্ট হিসেবে ডাউনলোডযোগ্য)
+        uses: actions/upload-artifact@v4
+        with:
+          name: TelegramBackup-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
