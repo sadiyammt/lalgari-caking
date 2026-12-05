@@ -1,0 +1,22 @@
+<resources>
+    <!-- মূল ব্র্যান্ড কালার -->
+    <color name="brand_primary">#0A84FF</color>
+    <color name="brand_primary_dark">#0860C4</color>
+    <color name="brand_accent">#34C759</color>
+
+    <color name="bg_light">#F4F6FB</color>
+    <color name="bg_dark">#0E1420</color>
+
+    <color name="card_light">#FFFFFF</color>
+    <color name="card_dark">#1A2233</color>
+
+    <color name="text_primary_light">#101828</color>
+    <color name="text_primary_dark">#F4F6FB</color>
+    <color name="text_secondary">#667085</color>
+
+    <color name="status_on">#34C759</color>
+    <color name="status_off">#98A2B3</color>
+
+    <!-- গেমিং-থিম আইকনের ব্যাকগ্রাউন্ড — গাঢ় কালো/নেভি, নিয়ন রেসিং গেম স্টাইল -->
+    <color name="ic_launcher_background">#0B0E14</color>
+</resources>

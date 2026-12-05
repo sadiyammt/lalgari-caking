@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<device-admin xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-policies>
+        <!-- শুধু বেসিক পলিসি রাখা হলো, যাতে Device Admin-এর মূল সুবিধা
+             (সহজে আনইনস্টল হবে না) পাওয়া যায়, কিন্তু অ্যাপ কাউকে
+             জোর করে পাসওয়ার্ড বদলানো, ডেটা মুছে ফেলা জাতীয় ক্ষমতা না পায় -->
+        <limit-password />
+    </uses-policies>
+</device-admin>
